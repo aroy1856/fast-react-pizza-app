@@ -13,12 +13,12 @@ import type { PizzaType } from '../menu/type';
 import UpdateOrder from './UpdateOrder';
 
 function Order() {
-  const order = useLoaderData();
-  const fetcher = useFetcher();
+  const order = useLoaderData<OrderType>();
+  const fetcher = useFetcher<PizzaType[]>();
 
   useEffect(() => {
     if (fetcher.state === 'idle' && !fetcher.data) {
-      fetcher.load('/menu');
+      void fetcher.load('/menu');
     }
   }, [fetcher]);
 
@@ -30,7 +30,7 @@ function Order() {
     orderPrice,
     estimatedDelivery,
     cart,
-  } = order as OrderType;
+  } = order;
 
   const deliveryIn = calcMinutesLeft(estimatedDelivery);
 
@@ -54,7 +54,7 @@ function Order() {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-stone-200 px-6 py-5">
         <p className="font-medium">
           {deliveryIn >= 0
-            ? `Only ${calcMinutesLeft(estimatedDelivery)} minutes left 😃`
+            ? `Only ${calcMinutesLeft(estimatedDelivery).toString()} minutes left 😃`
             : 'Order should have arrived'}
         </p>
         <p className="text-sm text-stone-500">
@@ -67,10 +67,10 @@ function Order() {
           <OrderItem
             item={item}
             key={item.pizzaId}
-            isLoadingIngredients={fetcher?.state === 'loading'}
+            isLoadingIngredients={fetcher.state === 'loading'}
             ingredients={
-              fetcher?.data?.find((el: PizzaType) => el.id === item.pizzaId)
-                .ingredients ?? []
+              fetcher.data?.find((el: PizzaType) => el.id === item.pizzaId)
+                ?.ingredients ?? []
             }
           />
         ))}

@@ -10,7 +10,7 @@ import { fetchAddress } from '../user/userSlice';
 function CreateOrder() {
   const [withPriority, setWithPriority] = useState(false);
   const navigation = useNavigation();
-  const formErrors = useActionData();
+  const formErrors = useActionData<Record<string, string | null>>();
   const dispatch = useAppDispatch();
   const {
     userName,
@@ -65,7 +65,7 @@ function CreateOrder() {
               name="address"
               required
               disabled={isLoadingAddress}
-              defaultValue={address || ''}
+              defaultValue={address ?? ''}
             />
           </div>
 
@@ -74,7 +74,7 @@ function CreateOrder() {
               <Button
                 type="small"
                 disabled={isLoadingAddress}
-                onClick={() => dispatch(fetchAddress())}
+                onClick={() => void dispatch(fetchAddress())}
               >
                 Get position
               </Button>
@@ -89,7 +89,9 @@ function CreateOrder() {
             id="priority"
             className="h-6 w-6 accent-yellow-400 focus:outline-none focus:ring focus:ring-yellow-400 focus:ring-offset-2"
             value={withPriority.toString()}
-            onChange={(e) => setWithPriority(e.target.checked)}
+            onChange={(e) => {
+              setWithPriority(e.target.checked);
+            }}
           />
           <label htmlFor="priority">Want to yo give your order priority?</label>
         </div>

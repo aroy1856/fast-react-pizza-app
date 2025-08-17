@@ -1,6 +1,6 @@
 import type { CartItemType } from '../cart/type';
 
-export type OrderType = {
+export interface OrderType {
   id: string;
   customer: string;
   phone: string;
@@ -12,12 +12,12 @@ export type OrderType = {
   position: string;
   orderPrice: number;
   priorityPrice: number;
-};
+}
 
-export type NewOrderType = {
+export interface NewOrderType {
   customer: string;
   phone: string;
   address: string;
   priority: boolean;
   cart: CartItemType[];
-};
+}

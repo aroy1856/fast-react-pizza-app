@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-type LinkButtonProps = {
+interface LinkButtonProps {
   children: ReactNode;
   to: string;
-};
+}
 
 const className = 'text-blue-400 hover:text-blue-500 hover:underline';
 
@@ -13,7 +13,7 @@ export default function LinkButton({ children, to }: LinkButtonProps) {
 
   if (to === '-1')
     return (
-      <button onClick={() => navigate(-1)} className={className}>
+      <button onClick={() => void navigate(-1)} className={className}>
         {children}
       </button>
     );

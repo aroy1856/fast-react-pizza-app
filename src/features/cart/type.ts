@@ -1,11 +1,11 @@
-export type CartItemType = {
+export interface CartItemType {
   pizzaId: number;
   name: string;
   quantity: number;
   unitPrice: number;
   totalPrice: number;
-};
+}
 
-export type CartStateType = {
+export interface CartStateType {
   cart: CartItemType[];
-};
+}

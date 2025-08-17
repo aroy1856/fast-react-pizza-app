@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import type { NewOrderType } from '../features/order/type';
 
 const API_URL = 'https://react-fast-pizza-api.jonas.io/api';

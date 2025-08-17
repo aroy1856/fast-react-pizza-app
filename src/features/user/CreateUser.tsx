@@ -14,7 +14,7 @@ function CreateUser() {
     if (username.length < 3) return;
 
     dispatch(updateName(username));
-    navigate('/menu');
+    void navigate('/menu');
     setUsername('');
   }
 
@@ -28,7 +28,9 @@ function CreateUser() {
         type="text"
         placeholder="Your full name"
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        onChange={(e) => {
+          setUsername(e.target.value);
+        }}
         className="input mb-8 w-72"
       />
 

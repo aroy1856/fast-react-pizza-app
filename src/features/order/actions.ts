@@ -24,7 +24,7 @@ export async function createOrderAction({ request }: ActionFunctionArgs) {
 
   const errors: Record<string, unknown> = {};
 
-  if (!isValidPhone(newOrder.phone.toString())) {
+  if (!isValidPhone(newOrder.phone)) {
     errors.phone =
       'Please give us your correct phone number. We might need it to contact you.';
   }
@@ -40,6 +40,6 @@ export async function createOrderAction({ request }: ActionFunctionArgs) {
 
 export async function updateOrderAction({ params }: ActionFunctionArgs) {
   const data = { priority: true };
-  if (params?.orderId) await updateOrder(params.orderId, data);
+  if (params.orderId) await updateOrder(params.orderId, data);
   return null;
 }

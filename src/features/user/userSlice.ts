@@ -19,12 +19,12 @@ export const fetchAddress = createAsyncThunk('user/fetchAddress', async () => {
   };
 
   const addressObj = await getAddress(position);
-  const address = `${addressObj?.locality}, ${addressObj?.city} ${addressObj?.postcode}, ${addressObj?.countryName}`;
+  const address = `${addressObj.locality ?? ''}, ${addressObj.city ?? ''} ${addressObj.postcode ?? ''}, ${addressObj.countryName ?? ''}`;
 
   return { position, address };
 });
 
-type UserStateType = {
+interface UserStateType {
   userName: string;
   status: 'idle' | 'loading' | 'error' | null;
   position: {
@@ -33,7 +33,7 @@ type UserStateType = {
   } | null;
   address: string | null;
   error: string | null | undefined;
-};
+}
 
 const initialState: UserStateType = {
   userName: '',

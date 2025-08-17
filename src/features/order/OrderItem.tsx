@@ -1,11 +1,11 @@
 import { formatCurrency } from '../../utils/helpers';
 import type { CartItemType } from '../cart/type';
 
-type OrderItemProps = {
+interface OrderItemProps {
   item: CartItemType;
   isLoadingIngredients?: boolean;
   ingredients?: string[];
-};
+}
 
 function OrderItem({
   item,
